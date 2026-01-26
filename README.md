@@ -12,7 +12,9 @@ Le rapport académique détaillé (avec captures, configurations et explications
 
 
 
-📥 \[Télécharger le rapport PDF](docs/report/Automatisation\_MediaWiki\_Ansible.pdf)
+📥 \[Télécharger le rapport PDF](docs/report/Automatisation\_complete\_MediaWiki.pdf
+
+.pdf)
 
 
 
