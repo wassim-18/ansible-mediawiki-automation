@@ -4,6 +4,18 @@
 
 ---
 
+\## 📄 Rapport complet
+
+
+
+Le rapport académique détaillé (avec captures, configurations et explications) est disponible ici :
+
+
+
+📥 \[Télécharger le rapport PDF](docs/report/Automatisation\_MediaWiki\_Ansible.pdf)
+
+
+
 
 
 \## 🎯 Objectif
