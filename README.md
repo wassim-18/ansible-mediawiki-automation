@@ -1,8 +1,6 @@
 \# 📚 Automatisation MediaWiki — Ansible (Debian)
 
-
-
----
+![Login](assets/screenshots/login-instructions.png)
 
 \## 📄 Rapport complet
 
