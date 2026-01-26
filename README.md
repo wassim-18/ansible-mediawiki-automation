@@ -12,7 +12,7 @@ Le rapport académique détaillé (avec captures, configurations et explications
 
 
 
-📥 \[Télécharger le rapport PDF](https://raw.githubusercontent.com/wassim-18/ansible-mediawiki-automation/main/docs/report/Automatisation\_complete\_MediaWiki.pdf)
+📥 \[Télécharger le rapport PDF](https://raw.githubusercontent.com/wassim-18/ansible-mediawiki-automation/main/docs/report/Automatisation_complete_MediaWiki.pdf)
 
 
 
