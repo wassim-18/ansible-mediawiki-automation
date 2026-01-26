@@ -1,0 +1,8 @@
+mediawiki_version: "1.42.0"
+mediawiki_install_dir: "/var/www/html/mediawiki"
+
+db_name: "mediawiki"
+db_user: "wikiuser"
+db_password: "CHANGE_ME"
+db_host: "192.168.56.12"
+

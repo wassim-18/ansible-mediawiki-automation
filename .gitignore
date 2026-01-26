@@ -1,0 +1,5 @@
+ansible/inventory.ini
+ansible/group_vars/all.yml
+*.retry
+*.log
+.vault_pass

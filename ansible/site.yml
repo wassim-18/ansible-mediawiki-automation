@@ -1,0 +1,13 @@
+---
+- name: Configure database server (MariaDB + DB MediaWiki)
+  hosts: dbservers
+  become: true
+  roles:
+    - mariadb
+
+- name: Configure web server (Apache + PHP + MediaWiki)
+  hosts: webservers
+  become: true
+  roles:
+    - apache
+    - mediawiki

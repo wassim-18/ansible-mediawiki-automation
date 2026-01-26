@@ -1,0 +1,12 @@
+<VirtualHost *:80>
+  ServerName http1
+  DocumentRoot {{ mediawiki_install_dir }}
+
+  <Directory {{ mediawiki_install_dir }}>
+    AllowOverride All
+    Require all granted
+  </Directory>
+
+  ErrorLog ${APACHE_LOG_DIR}/mediawiki_error.log
+  CustomLog ${APACHE_LOG_DIR}/mediawiki_access.log combined
+</VirtualHost>

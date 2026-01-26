@@ -1,0 +1,51 @@
+---
+- name: Ensure required packages are installed
+  apt:
+    name:
+      - wget
+      - tar
+    state: present
+    update_cache: yes
+
+- name: Download MediaWiki archive
+  get_url:
+    url: "https://releases.wikimedia.org/mediawiki/1.42/mediawiki-{{ mediawiki_version }}.tar.gz"
+    dest: /tmp/mediawiki.tar.gz
+    mode: "0644"
+
+- name: Extract MediaWiki
+  unarchive:
+    src: /tmp/mediawiki.tar.gz
+    dest: /var/www/html/
+    remote_src: yes
+
+- name: Rename MediaWiki directory
+  command: "mv /var/www/html/mediawiki-{{ mediawiki_version }} {{ mediawiki_install_dir }}"
+  args:
+    creates: "{{ mediawiki_install_dir }}"
+
+- name: Set ownership to www-data
+  file:
+    path: "{{ mediawiki_install_dir }}"
+    owner: www-data
+    group: www-data
+    recurse: yes
+
+- name: Create Apache virtual host for MediaWiki
+  template:
+    src: mediawiki.conf.j2
+    dest: /etc/apache2/sites-available/mediawiki.conf
+
+- name: Enable MediaWiki site
+  command: a2ensite mediawiki.conf
+  args:
+    creates: /etc/apache2/sites-enabled/mediawiki.conf
+
+- name: Disable default site (optional)
+  command: a2dissite 000-default.conf
+  ignore_errors: true
+
+- name: Reload Apache
+  service:
+    name: apache2
+    state: reloaded
