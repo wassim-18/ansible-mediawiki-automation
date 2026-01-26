@@ -1,28 +1,4 @@
-\# Automatisation complète de MediaWiki avec Ansible (Debian)
-
-
-
-\## Présentation
-
-Ce projet présente une solution d’automatisation basée sur Ansible
-
-pour le déploiement complet d’une plateforme MediaWiki sur Linux.
-
-
-
-L’infrastructure est composée de :
-
-\- Un contrôleur Ansible
-
-\- Un serveur Web (Apache + PHP + MediaWiki)
-
-\- Un serveur Base de données (MariaDB)
-
-
-
-L’objectif est de fournir une architecture reproductible, sécurisée
-
-et facilement maintenable.
+\# 📚 Automatisation MediaWiki — Ansible (Debian)
 
 
 
@@ -30,27 +6,21 @@ et facilement maintenable.
 
 
 
-\## Objectifs pédagogiques
-
-\- Comprendre l’Infrastructure as Code (IaC)
-
-\- Maîtriser l’automatisation avec Ansible
-
-\- Déployer un service web complet
-
-\- Séparer les rôles applicatifs (Web / DB)
-
-\- Mettre en place une documentation technique claire
+\## 🎯 Objectif
 
 
 
----
+Mettre en place une solution \*\*automatisée, reproductible et sécurisée\*\*
+
+pour déployer une plateforme \*\*MediaWiki\*\* sur une infrastructure Linux
+
+à l’aide d’Ansible (Infrastructure as Code).
 
 
 
-\## Architecture
+Ce projet vise à réduire les tâches manuelles et à standardiser
 
-📄 Voir : `docs/architecture.md`
+les déploiements en environnement professionnel.
 
 
 
@@ -58,29 +28,91 @@ et facilement maintenable.
 
 
 
-\## Arborescence du projet
+\## ⚙️ Fonctionnalités
+
+
+
+✅ Installation automatique d’Apache et PHP  
+
+✅ Déploiement automatisé de MediaWiki  
+
+✅ Configuration de MariaDB (base + utilisateur)  
+
+✅ VirtualHost Apache dédié  
+
+✅ Gestion centralisée via Ansible  
+
+✅ Déploiement reproductible  
+
+✅ Documentation complète  
+
+
+
+---
+
+
+
+\## 🏗️ Architecture
+
+
+
+Infrastructure basée sur 3 machines :
+
+
+
+| Rôle           | Nom          | Fonction |
+
+|----------------|--------------|----------|
+
+| Contrôleur     | ansible-ctrl | Exécution Ansible |
+
+| Serveur Web     | http1        | Apache + MediaWiki |
+
+| Serveur DB      | db1          | MariaDB |
+
+
+
+📄 Détails : `docs/architecture.md`
+
+
+
+---
+
+
+
+\## 🛠️ Technologies utilisées
+
+
+
+| Domaine | Technologies |
+
+|---------|--------------|
+
+| OS | Debian |
+
+| Automatisation | Ansible |
+
+| Web | Apache, PHP |
+
+| Wiki | MediaWiki |
+
+| DB | MariaDB |
+
+| Sécurité | SSH, Firewall |
+
+
+
+---
+
+
+
+\## 📂 Structure du projet
 
 
 
 ansible-mediawiki-automation/
 
 ├── ansible/
-
-│ ├── site.yml
-
-│ ├── inventory.ini.example
-
-│ ├── group\_vars/
-
-│ │ └── all.yml.example
-
-│ └── roles/
-
-│ ├── apache/
-
-│ ├── mariadb/
-
-│ └── mediawiki/
 
 ├── docs/
 
@@ -96,41 +128,19 @@ ansible-mediawiki-automation/
 
 
 
-\## Prérequis
+\## 📋 Prérequis
 
 
 
-\### Matériel / VM
+✔ 3 machines Debian (VM ou physique)  
 
-\- 3 machines virtuelles Debian
+✔ Accès SSH par clé  
 
-\- Réseau interne fonctionnel
+✔ Ansible ≥ 2.12  
 
-
-
-\### Logiciels
-
-\- Ansible ≥ 2.12
-
-\- OpenSSH
-
-\- Python3
+✔ Python3 installé  
 
 
-
-\### Accès
-
-\- Accès root ou sudo
-
-\- Connexion SSH par clé
-
-
-
----
-
-
-
-\## Installation initiale
 
 📄 Voir : `docs/installation.md`
 
@@ -140,17 +150,23 @@ ansible-mediawiki-automation/
 
 
 
-\## Configuration Ansible
+\## 🚀 Installation
 
 
 
-\### 1. Inventaire
-
-Copier l’exemple :
+\### 1️⃣ Préparer l’environnement
 
 
 
 ```bash
+
+apt update \&\& apt upgrade -y
+
+apt install ansible -y
+
+
+
+2️⃣ Configurer l’inventaire
 
 cp ansible/inventory.ini.example ansible/inventory.ini
 
@@ -158,41 +174,31 @@ cp ansible/inventory.ini.example ansible/inventory.ini
 
 
 
-Modifier les IP selon l’environnement.
+Adapter les IP.
 
 
 
-2\. Variables globales
+3️⃣ Configurer les variables
 
-
-
-Éditer :
-
-
-
-ansible/group\_vars/all.yml
+cp ansible/group\_vars/all.yml.example ansible/group\_vars/all.yml
 
 
 
 
 
-Exemple :
+Modifier :
 
 
-
-db\_name: mediawiki
-
-db\_user: wikiuser
 
 db\_password: CHANGE\_ME
 
 
 
-3\. Collections requises
+▶️ Exécution
 
 
 
-Installer si nécessaire :
+Installer les dépendances :
 
 
 
@@ -200,11 +206,9 @@ ansible-galaxy collection install community.mysql
 
 
 
-Exécution du déploiement
 
 
-
-Lancer le playbook principal :
+Lancer :
 
 
 
@@ -214,41 +218,45 @@ ansible-playbook -i inventory.ini site.yml
 
 
 
-Vérification
+
+
+📄 Détails : docs/execution.md
 
 
 
-Après exécution :
+✅ Vérification
 
 
 
-Services
-
-systemctl status apache2
-
-systemctl status mariadb
+Après déploiement :
 
 
 
-Base de données
+✔ Apache actif
 
-mysql -e "SHOW DATABASES;"
+✔ MariaDB actif
 
+✔ Base créée
 
-
-Interface Web
-
-
-
-Accéder à :
+✔ MediaWiki accessible
 
 
 
-http://IP\_DU\_SERVEUR\_WEB/
+URL :
 
 
 
-Sécurité
+http://IP\_SERVEUR\_WEB/
+
+
+
+
+
+📄 Voir : docs/verification.md
+
+
+
+🔐 Sécurité
 
 
 
@@ -256,31 +264,55 @@ Bonnes pratiques appliquées :
 
 
 
-Authentification SSH par clé
+🔒 Authentification SSH par clé
+
+🔒 Séparation Web / DB
+
+🔒 Variables externalisées
+
+🔒 Support Ansible Vault (optionnel)
+
+🔒 Permissions strictes
 
 
 
-Séparation Web / DB
+🧪 Troubleshooting
 
 
 
-Variables externalisées
+Guide de dépannage :
 
 
 
-Support Ansible Vault (optionnel)
+📄 docs/troubleshooting.md
 
 
 
-Permissions strictes
+Inclut :
 
 
 
-Preuves \& captures
+Erreurs SSH
 
 
 
-Les captures d’écran sont disponibles dans :
+Problèmes DB
+
+
+
+Bugs Apache
+
+
+
+Debug Ansible
+
+
+
+📸 Captures d’écran
+
+
+
+Les preuves sont disponibles dans :
 
 
 
@@ -294,73 +326,49 @@ Exemples :
 
 
 
-Exécution playbook
+📷 Exécution playbook
+
+📷 Services actifs
+
+📷 Interface MediaWiki
+
+📷 Tests DB
 
 
 
-Services actifs
+📈 Améliorations futures
 
 
 
-Page MediaWiki
+🚀 HTTPS (Let’s Encrypt)
+
+🚀 Sauvegardes automatisées
+
+🚀 Monitoring (Zabbix)
+
+🚀 CI/CD GitHub Actions
+
+🚀 Haute disponibilité
 
 
 
-Vérifications DB
-
-
-
-Limitations connues
-
-
-
-HTTPS non automatisé (à améliorer)
-
-
-
-Mot de passe DB en clair (démo)
-
-
-
-Pas de haute disponibilité
-
-
-
-Améliorations futures
-
-
-
-Intégration Let's Encrypt
-
-
-
-Sauvegardes automatiques
-
-
-
-Monitoring Zabbix
-
-
-
-Ansible Vault
-
-
-
-CI/CD GitHub Actions
-
-
-
-Auteur
+👨‍💻 Auteur
 
 
 
 Wassim Ben Younes
 
-Étudiant — Infrastructure informatique \& cybersécurité
+🎓 Étudiant — Infrastructure \& Cybersécurité
 
 📍 Québec, Canada
 
+
+
 🔗 GitHub : https://github.com/wassim-18
+
+
+
+⭐ N’hésitez pas à laisser une étoile si ce projet vous a aidé !
 
 
 
