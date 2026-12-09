@@ -15,6 +15,15 @@ flowchart LR
 | Préparer le serveur Web | Installer Apache et PHP, activer la réécriture d’URL |
 | Déployer MediaWiki | Récupérer l’archive, préparer le répertoire et configurer l’hôte virtuel Apache à partir d’un modèle |
 
+## Essayer le contrôleur Ansible
+
+- [Démo interactive](https://wassim-18.github.io/Portfolio/demo-controleur-ansible.html) : tester l’inventaire, voir l’aperçu et rejouer le playbook, sans installer de logiciel. Le navigateur simule les sorties.
+- [Kit Windows (WSL)](https://github.com/wassim-18/ansible-mediawiki-automation/raw/refs/heads/main/Controleur-Ansible-WSL.zip) et [guide](GUIDE-Controleur-Ansible.md) : exécuter réellement Ansible sur deux alias locaux. L’exercice génère deux fichiers, sans installer de service ni se connecter à une autre machine.
+
+Testé avec Ansible Core 2.19 : `pong` pour deux cibles, aperçu sans écriture, `changed=1` puis `changed=0` par cible. Après un changement de titre et un lancement limité au groupe Web, le fichier de base de données est resté identique.
+
+Les étapes ci-dessous concernent le **projet MediaWiki original sur des serveurs Debian**, distinct du kit WSL.
+
 ## Refaire le laboratoire
 
 Sur un réseau de test isolé, préparer deux hôtes Debian joignables en SSH depuis le contrôleur Ansible, avec Python et un compte autorisé à élever ses privilèges. Utiliser un compte dédié plutôt que d’autoriser les connexions root par mot de passe.
